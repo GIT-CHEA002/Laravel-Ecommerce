@@ -30,7 +30,6 @@ class User extends Authenticatable
         'role_id',
         'is_active',
         'avatar',
-        'google_id',
         'email_verified_at'
     ];
     protected $primaryKey = 'user_id';
@@ -83,6 +82,13 @@ class User extends Authenticatable
     {
         return $this->hasMany(Order::class, 'user_id', 'user_id');
     }
+
+    // Socail Account : added
+    public function socialAccount(): HasMany
+    {
+        return $this->hasMany(SocialAccount::class, 'user_id', 'user_id');
+    }
+
     // self additional methods : check if the current user is admin or not 
     public function isAdmin(): bool
     {

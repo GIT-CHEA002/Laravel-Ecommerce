@@ -23,7 +23,7 @@ return new class extends Migration
             $table->boolean('is_active')->default(true);
             $table->string('phone')->nullable()->unique();
             $table->string('email')->unique();
-            $table->string('google_id')->nullable()->unique();
+            // $table->string('google_id')->nullable()->unique();
             $table->string('avatar')->nullable();
 
             $table->timestamp('email_verified_at')->nullable();

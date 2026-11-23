@@ -6,6 +6,7 @@
   use App\Http\Controllers\Auth\ResetPasswordController;
   use App\Http\Controllers\Auth\SessionController;
   use App\Http\Controllers\Auth\SignInWithGoogleController;
+  use App\Http\Controllers\Auth\SocialAccountController;
   use Illuminate\Support\Facades\Route;
 
   /*
@@ -56,17 +57,36 @@
             ->name('password.reset.store');
         });
 
-      // google service 
-      Route::controller(SignInWithGoogleController::class)
+      // // google service 
+      // Route::controller(SignInWithGoogleController::class)
+      //   ->group(function () {
+      //     // redirect to google page 
+      //     Route::get('google', 'redirect')
+      //       ->name('google.redirect');
+      //     // callback 
+      //     Route::get('google/callback', 'callback')
+      //       ->name('google.callback');
+      //   });
+    });
+
+  /*
+  |--------------------------------------------------------------------------
+  | Social Account routes
+  |--------------------------------------------------------------------------
+  */
+  Route::prefix('auth')
+    ->name('auth.')
+    ->group(function () {
+      Route::controller(SocialAccountController::class)
         ->group(function () {
-          // redirect to google page 
-          Route::get('google', 'redirect')
-            ->name('google.redirect');
-          // callback 
-          Route::get('google/callback', 'callback')
-            ->name('google.callback');
+          Route::get('{provider}/callback', 'callback')
+            ->name('social.callback');
+          Route::get('{provider}/{intent}', 'redirect')
+            ->whereIn('intent', ['login', 'singup', 'connect'])
+            ->name('social.redirect');
         });
     });
+
 
   /*
   |--------------------------------------------------------------------------
