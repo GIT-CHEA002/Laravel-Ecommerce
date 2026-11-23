@@ -19,11 +19,12 @@ return new class extends Migration
                 ->cascadeOnDelete();
             $table->string('provider', 200);
             $table->string('provider_id', 200);
+            $table->string('phone')->nullable();
             $table->string('email')->nullable(); // some provider don't offer an email
             $table->string('avatar')->nullable();
 
             $table->timestamps();
-            
+
             // unique the collum 
             $table->unique(['provider', 'provider_id']); // one account of provider = one user only
             $table->unique(['user_id', 'provider']); // one user = one account per provider 
