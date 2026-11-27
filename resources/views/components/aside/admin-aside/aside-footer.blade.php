@@ -20,5 +20,4 @@
         confirmText="Log Out" />
     </template>
   </div>
-
 </div>

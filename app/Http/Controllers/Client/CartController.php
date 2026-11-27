@@ -14,15 +14,18 @@ class CartController extends Controller
     // Get the logged-in user's cart, creating an empty one if needed
     private function currentCart(): Cart
     {
-        return Cart::firstOrCreate(['user_id' => Auth::user()->user_id]);
+        $cart = Cart::firstOrCreate(['user_id' => Auth::user()->user_id]);
+        return $cart;
     }
 
     public function index()
     {
         $cart = $this->currentCart();
-
         return view('client.cart.index', [
-            'carts' => $cart->cartItems()->with('product')->get(),
+            'carts' => $cart
+                ->cartItems()
+                ->with('product')
+                ->get(),
         ]);
     }
 

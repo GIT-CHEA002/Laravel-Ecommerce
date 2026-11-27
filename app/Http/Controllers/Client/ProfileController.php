@@ -3,13 +3,25 @@
 namespace App\Http\Controllers\Client;
 
 use App\Http\Controllers\Controller;
-
+use App\Models\Order;
 use App\Models\Product;
+use App\Models\User;
+use Illuminate\Support\Facades\Auth;
 
 class ProfileController extends Controller
 {
   /**
    * Display a listing of the resource.
    */
-  
+  public function index()
+  {
+    /**
+     * @var User  $user
+     */
+    $user = Auth::user();
+    $recentOrder = $user->orders()
+      ->latest()
+      ->get(['order_number', 'created_at', 'status', 'total_amount']);
+    return view('client.profile.index', ['user' => $user, 'recentOrder' => $recentOrder]);
+  }
 }

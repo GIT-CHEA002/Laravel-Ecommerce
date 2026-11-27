@@ -63,7 +63,7 @@ class SocialAccountController extends Controller
                         'last_name' => $socialUser->user['family_name'] ?? ($nameParts[1] ?? ''),
                         'email' => $socialUser->getEmail(),
                         'avatar' => $socialUser->getAvatar(),
-                        'password' => $socialUser,
+                        'password' => null,
                         'email_verified_at' => now()
                     ]);
                 }

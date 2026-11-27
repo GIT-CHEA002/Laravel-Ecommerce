@@ -5,6 +5,8 @@ use App\Http\Controllers\Client\HomeController as ClientHomeController;
 use App\Http\Controllers\Client\ProductController as ClientSideProductController;
 use App\Http\Controllers\Client\CartController as ClientCartController;
 use App\Http\Controllers\Client\CategoryController as ClientCategoryController;
+use App\Http\Controllers\Client\OrderController as ClientOrderController;
+use App\Http\Controllers\Client\ProfileController as ClientProfileController;
 
 // Public storefront: guests, customers, and admins
 Route::middleware(['client', 'nocache'])->group(function () {
@@ -24,4 +26,8 @@ Route::middleware(['auth', 'client', 'nocache'])
   ->group(function () {
     Route::get('/cart', [ClientCartController::class, 'index'])->name('cart.index');
     Route::post('/cart/{product}', [ClientCartController::class, 'store'])->name('cart.store');
+    Route::get('/profile', [ClientProfileController::class, 'index'])
+      ->name('profile');
+    Route::get('/order', [ClientOrderController::class, 'index'])
+      ->name('order');
   });
