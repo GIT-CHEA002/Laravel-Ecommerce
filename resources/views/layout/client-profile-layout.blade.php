@@ -1,56 +1,50 @@
 @php
   $links = [
     [
-      'href' => route('profile'),
+      'href' => route('profile.index'),
       'icon' => 'user', // or 'user-circle' (for a single user profile)
       'name' => 'Profile',
-      'active' => request()->is('client/profile*'),
+      'active' => request()->is('client/profile'),
     ],
     [
-      'href' => route('order'),
+      'href' => route('profile.order'),
       'icon' => 'shopping-bag', // or 'archive-box' / 'clipboard-document-list'
       'name' => 'My Orders',
-      'active' => request()->is('client/order*'),
+      'active' => request()->is('client/profile/order*'),
     ],
     [
-      'href' => route('profile'),
+      'href' => route('profile.address'),
       'icon' => 'map-pin', // or 'home'
       'name' => 'Address',
-      'active' => request()->is('client/address*'),
+      'active' => request()->is('client/profile/address*'),
     ],
     [
-      'href' => route('profile'),
+      'href' => route('profile.wishlist'),
       'icon' => 'heart', // or 'bookmark'
       'name' => 'Wishlist',
-      'active' => request()->is('client/wishlist*'),
-    ],
-    [
-      'href' => route('profile'),
-      'icon' => 'cog-6-tooth', // standard Heroicon v2 settings gear
-      'name' => 'Setting',
-      'active' => request()->is('client/settings*'),
+      'active' => request()->is('client/profile/wishlist*'),
     ],
   ];
 @endphp
 @extends('layout.client-layout')
 
 @section('content')
-  <div class="min-h-screen default-padding flex justify-between items-start gap-6">
+  <div class="min-h-[90vh] default-padding flex items-start gap-6">
     {{-- profile sidebars --}}
-    <aside class="w-60 shrink-0 bg-indigo-50 shadow-sm rounded-md h-full p-3 flex flex-col justify-start ">
+    <aside class="w-52 hidden md:flex shrink-0 flex-col justify-start sticky top-20 h-[calc(100vh-6rem)] overflow-y-auto
+                  bg-indigo-50 dark:bg-slate-800 shadow-sm rounded-md p-3 ">
       {{-- brand --}}
       <div class="mt-2">
         <div class="flex justify-center ">
-          <img src="{{'https://placehold.co/100x100?text=No+Image'}}" alt="{{ $user->first_name }}"
+          <img src="{{'https://placehold.co/100x100?text=No+Image'}}" alt="{{ auth()->user()->first_name }}"
             class="w-12 h-12 rounded-md border border-indigo-700 border-spacing-1 object-cover ">
         </div>
         <div class="text-center py-2 border-b border-slate-600 border-opacity-70">
           <h1 class=" capitalize tracking-wide font-semibold">
-            {{ $user->first_name }} {{ $user->last_name }}
+            {{auth()->user()->first_name }} {{auth()->user()->last_name }}
           </h1>
         </div>
       </div>
-
       {{-- links --}}
       <div class="py-2 space-y-4 block flex-1">
         @foreach ($links as $link)
@@ -58,7 +52,6 @@
             active="{{ $link['active'] }}" icon="{{ $link['icon'] }}" />
         @endforeach
       </div>
-
       {{-- logout button --}}
       <div class=" py-3  border-t border-slate-600 border-opacity-70 ">
         <div x-data="{isLogoutDialog : false}">
@@ -75,7 +68,8 @@
         </div>
       </div>
     </aside>
-    <div class="p-3 grow rounded-md">
+    {{-- content section --}}
+    <div class="grow rounded-md min-w-0">
       @yield('profile-content')
     </div>
   </div>

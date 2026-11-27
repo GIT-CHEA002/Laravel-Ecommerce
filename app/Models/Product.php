@@ -24,14 +24,23 @@ class Product extends Model
                 'product_number' => 'PRO-' . str_pad($product->product_id, 3, '0', STR_PAD_LEFT),
             ])->saveQuietly();
         });
-
-        
     }
     public function category(): BelongsTo
     {
         return $this->belongsTo(Category::class, 'categories_id', 'categories_id');
     }
 
+    public function wishedBy()
+    {
+        return $this->belongsToMany(
+            User::class,
+            'wishlists',
+            'product_id',   // pivot column that points to Product
+            'user_id',      // pivot column that points to User
+            'product_id',   // Product's primary key
+            'user_id'
+        )->withTimestamps();
+    }
     public function productImages(): HasMany
     {
         return $this->hasMany(ProductImage::class, 'product_id', 'product_id');

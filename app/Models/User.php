@@ -82,6 +82,17 @@ class User extends Authenticatable
     {
         return $this->hasMany(Order::class, 'user_id', 'user_id');
     }
+    public function wishlist()
+    {
+        return $this->belongsToMany(
+            Product::class,
+            'wishlists',
+            'user_id',
+            'product_id',
+            'user_id',
+            'product_id'
+        )->withTimestamps();
+    }
 
     // Socail Account : added
     public function socialAccount(): HasMany

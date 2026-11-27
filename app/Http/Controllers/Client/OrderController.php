@@ -4,12 +4,14 @@ namespace App\Http\Controllers\Client;
 
 use App\Http\Controllers\Controller;
 use App\Models\User;
+use Illuminate\Foundation\Auth\Access\AuthorizesRequests;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 
 class OrderController extends Controller
 {
     //
+    use AuthorizesRequests;
     public function index()
     {
         /**
@@ -19,7 +21,8 @@ class OrderController extends Controller
         $orders = $user->orders()
             ->with('orderProduct.products')
             ->get();
-        return $orders;
-        return view('admin.profile.index');
+        return view('client.profile.my-order', ['orders' => $orders]);
     }
+    // delete order history
+    public function destroy() {}
 }

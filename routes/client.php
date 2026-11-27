@@ -26,8 +26,16 @@ Route::middleware(['auth', 'client', 'nocache'])
   ->group(function () {
     Route::get('/cart', [ClientCartController::class, 'index'])->name('cart.index');
     Route::post('/cart/{product}', [ClientCartController::class, 'store'])->name('cart.store');
-    Route::get('/profile', [ClientProfileController::class, 'index'])
-      ->name('profile');
-    Route::get('/order', [ClientOrderController::class, 'index'])
-      ->name('order');
+    Route::prefix('profile')
+      ->name('profile.')
+      ->group(function () {
+        Route::get('/', [ClientProfileController::class, 'index'])
+          ->name('index');
+        Route::get('/order', [ClientOrderController::class, 'index'])
+          ->name('order');
+        Route::get('/address', [ClientProfileController::class, 'address'])
+          ->name('address');
+        Route::get('/wishlist', [ClientProfileController::class, 'wishlist'])
+          ->name('wishlist');
+      });
   });
