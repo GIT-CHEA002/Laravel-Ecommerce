@@ -12,6 +12,7 @@
 </head>
 
 <body>
+    <x-shared.toast-message />
     {{-- call the client header --}}
     <x-header.client-header.client-header />
     <main>

@@ -28,15 +28,6 @@ class ProfileController extends Controller
       ['user' => $user, 'recentOrder' => $recentOrder, 'addresses' => $addresses]
     );
   }
-  public function address()
-  {
-    $user = Auth::user();
-    $addresses = $user->addresses;
-    return view(
-      'client.profile.address',
-      ['addresses' => $addresses]
-    );
-  }
   public function wishlist()
   {
     /**

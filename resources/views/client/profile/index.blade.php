@@ -9,11 +9,11 @@
     <p class="tracking-wide">Welcome back to your dashboard. Here's an overview of your recent activity.</p>
 
     {{-- table and title --}}
-    <div class="mt-4 h-fit rounded-md pb-4 shadow-md dark:bg-slate-800">
+    <div class="mt-4 h-fit rounded-md pb-4 shadow-md dark:bg-slate-800 border">
       {{-- title section --}}
       <div class="flex items-center justify-between p-4">
         <span class="text-xl font-bold">Recent Orders</span>
-        <a href="{{ route('admin.order.index') }}"
+        <a href="{{ route('profile.order') }}"
           class="text-sm font-bold capitalize tracking-wide text-indigo-700 dark:text-indigo-500">
           view all
         </a>
@@ -68,7 +68,7 @@
     </div>
     <div class="mt-4 block space-y-4 sm:space-y-0 sm:flex items-stretch justify-between gap-4">
       {{-- default address --}}
-      <div class="flex-1 rounded-md border border-indigo-200 p-4 shadow-md dark:bg-slate-800">
+      <div class="flex-1 rounded-md border p-4 shadow-md dark:bg-slate-800">
         <div class="flex items-center justify-between border-b py-3">
           <x-shared.section-header class="flex items-center">
             <x-heroicon-o-map-pin class="h-6 w-6 text-indigo-700 dark:text-indigo-500" />
@@ -79,17 +79,16 @@
         <div class="mt-2 block space-y-4 md:space-y-0 md:flex justify-between gap-4">
           <div class="flex-1 rounded-md bg-white px-3 py-2 shadow-sm dark:bg-slate-700">
             <h1 class="text-base font-semibold tracking-wide underline underline-offset-2">Shipping</h1>
-            <p>{{ $addresses->first()->address_line }}</p>
+            <p class="text-sm tracking-wide py-1">{{ $addresses->first()->address_line }}</p>
           </div>
           <div class="flex-1 rounded-md bg-white px-3 py-2 shadow-sm dark:bg-slate-700">
             <h1 class="text-base font-semibold tracking-wide underline underline-offset-2">Billings</h1>
-            <p>{{ $addresses->last()->address_line }}</p>
+            <p class="text-sm tracking-wide py-1">{{ $addresses->last()->address_line }}</p>
           </div>
         </div>
       </div>
-
       {{-- quick actions --}}
-      <div class="flex-1 rounded-md border border-indigo-200 p-4 shadow-md dark:bg-slate-800">
+      <div class="flex-1 rounded-md border p-4 shadow-md dark:bg-slate-800">
         <div class="flex items-center justify-between border-b py-3">
           <x-shared.section-header class="flex items-center">
             <x-heroicon-o-bolt class="h-6 w-6 text-indigo-700 dark:text-indigo-500" />

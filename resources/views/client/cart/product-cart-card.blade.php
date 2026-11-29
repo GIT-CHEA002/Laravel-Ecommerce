@@ -1,3 +1,4 @@
+
 <div class="flex flex-col md:flex-row justify-between md:items-center border-b-2 pb-3">
   {{-- Image and title --}}
   <div class="flex-1 p-2 flex items-start gap-2">

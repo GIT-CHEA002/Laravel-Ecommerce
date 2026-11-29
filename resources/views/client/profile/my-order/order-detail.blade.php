@@ -1,8 +1,10 @@
 @extends('layout.client-profile-layout')
 
-@section('title', 'Profile')
+@section('title', 'Profile - My orders')
 @section('favicon', asset('images/favicons/register.png'))
 
 @section('profile-content')
-  {{ $addresses }}
+  <div>
+    {{ $order }}
+  </div>
 @endsection

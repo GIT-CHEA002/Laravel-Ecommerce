@@ -31,7 +31,7 @@
 @section('content')
   <div class="min-h-[90vh] default-padding flex items-start gap-6">
     {{-- profile sidebars --}}
-    <aside class="w-52 hidden md:flex shrink-0 flex-col justify-start sticky top-20 h-[calc(100vh-6rem)] overflow-y-auto
+    <aside class="w-52 hidden md:flex border shrink-0 flex-col justify-start sticky top-20 h-[calc(100vh-6rem)] overflow-y-auto
                   bg-indigo-50 dark:bg-slate-800 shadow-sm rounded-md p-3 ">
       {{-- brand --}}
       <div class="mt-2">

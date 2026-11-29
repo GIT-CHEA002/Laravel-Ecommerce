@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Client;
 
 use App\Http\Controllers\Controller;
+use App\Models\Order;
 use App\Models\User;
 use Illuminate\Foundation\Auth\Access\AuthorizesRequests;
 use Illuminate\Http\Request;
@@ -21,7 +22,11 @@ class OrderController extends Controller
         $orders = $user->orders()
             ->with('orderProduct.products')
             ->get();
-        return view('client.profile.my-order', ['orders' => $orders]);
+        return view('client.profile.my-order.index', ['orders' => $orders]);
+    }
+    public function show(Order $order)
+    {
+        return view('client.profile.my-order.order-detail', ['order' => $order]);
     }
     // delete order history
     public function destroy() {}
