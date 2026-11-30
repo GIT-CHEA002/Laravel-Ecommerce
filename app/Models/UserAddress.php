@@ -17,6 +17,8 @@ class UserAddress extends Model
         'city',
         'postal_code',
         'is_default',
+        'address_type',
+        'address_phone',
     ];
     public function user(): BelongsTo
     {

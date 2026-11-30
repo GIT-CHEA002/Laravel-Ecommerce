@@ -44,13 +44,13 @@ class AddressController extends Controller
   {
     $validated = $request->validate([
       'address_line'  => ['required', 'string', 'min:10', 'max:255'],
-      'address_phone' => ['required', 'string', 'max:20'],
+      'address_phone' => ['nullable', 'string', 'max:20'],
       'city'          => ['required', 'string', 'min:3', 'max:100'],
       'postal_code'   => ['nullable', 'string', 'max:20'],
       'is_default'    => ['sometimes', 'boolean'],
+      'address_type' => ['nullable', 'string']
     ]);
     unset($validated['is_default']);
-
     $user = Auth::user();
 
     try {
@@ -72,6 +72,8 @@ class AddressController extends Controller
             'city'         => $validated['city'],
             'postal_code'  => $validated['postal_code'],
             'is_default'   => $is_default,
+            'address_type' => $validated['address_type'],
+            'address_phone' => $validated['address_phone']
           ]);
       });
 
@@ -97,9 +99,9 @@ class AddressController extends Controller
       'city'          => ['required', 'string', 'min:3', 'max:100'],
       'postal_code'   => ['nullable', 'string', 'max:20'],
       'is_default'    => ['sometimes', 'boolean'],
+      'address_type'  => ['nullable', 'string']
     ]);
     unset($validated['is_default']);
-
     $user = Auth::user();
 
     try {
@@ -120,6 +122,8 @@ class AddressController extends Controller
           'city'         => $validated['city'],
           'postal_code'  => $validated['postal_code'],
           'is_default'   => $is_default,
+          'address_phone' => $validated['address_phone'],
+          'address_type' => $validated['address_type']
         ]);
       });
 

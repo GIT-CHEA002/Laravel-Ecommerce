@@ -21,11 +21,16 @@ class ProfileController extends Controller
     $user = Auth::user();
     $recentOrder = $user->orders()
       ->latest()
+      ->take(3)
       ->get(['order_number', 'created_at', 'status', 'total_amount']);
-    $addresses = $user->addresses;
+    $addresses = $user->addresses()->take(2)->get();
     return view(
       'client.profile.index',
-      ['user' => $user, 'recentOrder' => $recentOrder, 'addresses' => $addresses]
+      [
+        'user' => $user,
+        'recentOrder' => $recentOrder,
+        'addresses' => $addresses
+      ]
     );
   }
   public function wishlist()

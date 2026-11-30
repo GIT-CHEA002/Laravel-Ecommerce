@@ -26,12 +26,17 @@
           :value="old('address_line', $address->address_line)" />
         <div class="flex justify-between items-start  gap-4">
           <x-form.field name="address_phone" label="Phone" type="tel" placeholder="012 345 678" class="flex-1"
-            :value="old('address_phone')" />
+            :value="old('address_phone', $address->address_phone)" />
           <x-form.field name="city" label="City" placeholder="Phnom Penh" class="flex-1" :value="old('city', $address->city)" />
+
+        </div>
+        <div class="flex items-start justify-between gap-4">
           <x-form.field name="postal_code" label="Postal Code" placeholder="12000" class="flex-1"
             :value="old('postal_code', $address->postal_code)" />
+          <x-form.field name="address_type" label="Address Type" placeholder="home, office..." class="flex-1"
+            :value="old('address_type', $address->address_type)" />
         </div>
-        <x-form.checkbox name="is_default" label="Set as default address" value="1" :checked="(bool) old('default', $address->is_default)" />
+        <x-form.checkbox name="is_default" label="Set as default address" value="1" :checked="(bool) old('is_default', $address->is_default)" />
         <div class="text-end flex justify-end">
           <div class="w-1/4 ">
             <x-form.button class="rounded-md capitalize">Update Address</x-form.button>

@@ -2,7 +2,7 @@
   <div class="flex justify-between items-start">
     <div class="flex justify-start items-center">
       <x-heroicon-o-home class="h-6 w-6 border p-1 rounded-sm bg-indigo-50 text-indigo-700 dark:text-indigo-500" />
-      <span class="tracking-wide font-semibold text-sm px-2 capitalize">Home address</span>
+      <span class="tracking-wide font-semibold text-sm px-2 capitalize">{{$address->address_type}} address</span>
     </div>
     @if ($address->is_default == 1)
       <x-shared.badge-tag class="rounded-sm flex items-center capitalize" textColor="text-indigo-700"

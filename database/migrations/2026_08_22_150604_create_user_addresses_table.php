@@ -17,11 +17,13 @@ return new class extends Migration
             $table->foreignId('user_id')
                 ->constrained('users', 'user_id')
                 ->cascadeOnDelete();
+            // related fields
             $table->string('address_line');
             $table->string('city');
             $table->string('postal_code');
             $table->boolean('is_default')->default(false);
             $table->string('address_type')->nullable()->default('home');
+            $table->string('address_phone')->nullable();
             $table->timestamps();
         });
     }
