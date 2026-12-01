@@ -5,11 +5,12 @@
 
 @section('profile-content')
   <div class="ps-4 grow rounded-md h-full text-gray-900 dark:text-gray-100">
-    <h1 class="tracking-wide font-medium">Hello, {{ auth()->user()->first_name }}</h1>
-    <p class="tracking-wide text-gray-600 dark:text-gray-400">
-      Review your order and place another one
-    </p>
-    {{-- order card --}}
+    <div class="block">
+      <x-shared.section-header>Your Recent Order</x-shared.section-header>
+      <p class="tracking-wide text-base ">
+        Review your order and place another one.
+      </p>
+    </div>
     <div class="space-y-4">
       @foreach ($orders as $order)
         <div

@@ -16,11 +16,10 @@
         <span>Add New Address</span>
       </x-button.primary-button>
     </div>
-    <div class="grid grid-cols-2 gap-6 auto-rows-auto mt-3">
+    <div class="grid grid-cols-2 gap-6 auto-rows-auto mt-6">
       @foreach ($addresses as $address)
         @include('client.profile.address.address-card')
       @endforeach
     </div>
-
   </div>
 @endsection

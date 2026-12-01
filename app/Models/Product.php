@@ -51,7 +51,7 @@ class Product extends Model
             $this->productImages->first()->image_path ??
             'https://picsum.photos/id/10/400/300';
     }
-    public function cartItems()
+    public function cartItem()
     {
         return $this->hasMany(CartItem::class, 'product_id', 'product_id');
     }

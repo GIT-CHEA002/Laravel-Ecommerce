@@ -1,79 +1,22 @@
 @extends('layout.client-layout')
 @section('title', 'Shopping Cart')
 @section('favicon', asset('images/favicons/register.png'))
-@php
-  $cartItems = collect([
-    [
-      'id' => 1,
-      'quantity' => 1,
-      'product' => [
-        'name' => 'wireless noise cancelling headphones',
-        'description' => 'Over-ear Bluetooth headphones in black',
-        'category' => 'Audio',
-        'price' => 129.99,
-      ],
-    ],
-    [
-      'id' => 2,
-      'quantity' => 2,
-      'product' => [
-        'name' => 'mechanical keyboard rgb',
-        'description' => 'Compact 75% mechanical keyboard',
-        'category' => 'Accessories',
-        'price' => 89.50,
-      ],
-    ],
-    [
-      'id' => 3,
-      'quantity' => 1,
-      'product' => [
-        'name' => 'smart watch series 5',
-        'description' => 'Fitness tracking smart watch with AMOLED display',
-        'category' => 'Wearables',
-        'price' => 199.00,
-      ],
-    ],
-    [
-      'id' => 4,
-      'quantity' => 3,
-      'product' => [
-        'name' => 'usb-c fast charger 65w',
-        'description' => 'GaN wall charger with two USB-C ports',
-        'category' => 'Chargers',
-        'price' => 34.90,
-      ],
-    ],
-    [
-      'id' => 5,
-      'quantity' => 1,
-      'product' => [
-        'name' => 'portable bluetooth speaker',
-        'description' => 'Waterproof speaker with 12-hour battery',
-        'category' => 'Audio',
-        'price' => 59.99,
-      ],
-    ],
-  ])->map(fn($item) => (object) array_merge($item, [
-      'product' => (object) $item['product'],
-    ]));
-@endphp
 @section('content')
-  @if ($carts->isNotEmpty())
+  @if ($cartItem->isNotEmpty())
     <div class="max-w-7xl mx-auto px-4 sm:px-8 md:px-12 py-4 md:py-6">
       <x-shared.section-header>Your shopping cart</x-shared.section-header>
       <x-shared.intro-text>
-        You have {{ $carts->count() }} {{ Str::plural('item', $carts->count()) }} in your cart
+        You have {{ $cartItem->count() }} {{ Str::plural('item', $cartItem->count()) }} in your cart
       </x-shared.intro-text>
-
       <div class="grid grid-cols-1 md:grid-cols-3 gap-8 py-4">
         {{-- cart items --}}
         <div class="md:col-span-2 rounded-md p-3 border bg-white dark:bg-slate-800">
-          @foreach ($carts as $item)
+          @foreach ($cartItem as $item)
             @include('client.cart.product-cart-card', ['item' => $item])
           @endforeach
         </div>
         {{-- summary --}}
-        @include('client.cart.summary')
+        @include('client.cart.summary', ['cartItem' => $cartItem])
       </div>
     </div>
   @else
@@ -99,5 +42,6 @@
         </div>
       </div>
     </div>
+
   @endif
 @endsection

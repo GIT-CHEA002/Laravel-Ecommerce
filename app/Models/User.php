@@ -32,6 +32,7 @@ class User extends Authenticatable
         'avatar',
         'email_verified_at'
     ];
+
     protected $primaryKey = 'user_id';
     /**
      * The attributes that should be hidden for serialization.
@@ -55,6 +56,7 @@ class User extends Authenticatable
             'password' => 'hashed',
         ];
     }
+    protected ?array $wishlistIdsCache = null;
     #[Override]
     protected static function booted()
     {
@@ -113,5 +115,15 @@ class User extends Authenticatable
     {
         // the higest priority 
         return $this->role_id === 0;
+    }
+
+    // helper
+    public function wishListProductId(): array
+    {
+        return $this->wishlistIdsCache ??= $this->wishlist()->pluck('products.product_id')->all();
+    }
+    public function hasInWishList(Product $product): bool
+    {
+        return in_array($product->getKey(), $this->wishListProductId(), true);
     }
 }

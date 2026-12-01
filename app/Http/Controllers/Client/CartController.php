@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Models\Cart;
 use App\Models\CartItem;
 use App\Models\Product;
+use App\Models\User;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 
@@ -14,18 +15,24 @@ class CartController extends Controller
     // Get the logged-in user's cart, creating an empty one if needed
     private function currentCart(): Cart
     {
-        $cart = Cart::firstOrCreate(['user_id' => Auth::user()->user_id]);
+        $user = Auth::user();
+        $cart = Cart::firstOrCreate(['user_id' => $user->user_id]);
         return $cart;
     }
 
     public function index()
     {
-        $cart = $this->currentCart();
+        /** @var User $user */
+        $user = Auth::user();
+
+        $cart = $user->carts()
+            // ->where('is_placed', false)
+            ->with('cartItem.product.productImages')
+            ->first();
+
         return view('client.cart.index', [
-            'carts' => $cart
-                ->cartItems()
-                ->with('product')
-                ->get(),
+            'carts'     => $cart,
+            'cartItem' => $cart?->cartItem ?? collect(),
         ]);
     }
 
@@ -36,7 +43,6 @@ class CartController extends Controller
         $cartItem = CartItem::where('cart_id', $cart->cart_id)
             ->where('product_id', $product->product_id)
             ->first();
-
         if ($cartItem) {
             $cartItem->increment('quantity');
         } else {
@@ -46,28 +52,31 @@ class CartController extends Controller
                 'quantity'   => 1,
             ]);
         }
-
         return back()->with('success', 'Product added to cart.');
     }
 
-    public function update(Request $request, CartItem $cartItem)
+    public function update(Request $request, CartItem $item)
     {
-        $request->validate([
-            'quantity' => 'required|integer|min:1',
+        abort_unless($item->cart->user_id === Auth::user()->user_id, 403);
+        $validated =   $request->validate([
+            'productQuantity' => [
+                'required',
+                'integer',
+                'min:1',
+                'max:' . $item->product->stock_quantity,
+            ],
         ]);
+        $item->update(['quantity' => $validated['productQuantity']]);
 
-        abort_unless($cartItem->cart->user_id === Auth::user()->user_id, 403);
-
-        $cartItem->update(['quantity' => $request->quantity]);
-
-        return back()->with('success', 'Cart updated.');
+        return back()->with('success', 'Cart quantity updated.');
     }
 
-    public function destroy(CartItem $cartItem)
+    public function destroy(CartItem $item)
     {
-        abort_unless($cartItem->cart->user_id === Auth::user()->user_id, 403);
+        $user = Auth::user();
+        abort_unless($item->cart->user_id === $user->user_id, 403);
 
-        $cartItem->delete();
+        $item->delete();
 
         return back()->with('success', 'Product removed from cart.');
     }

@@ -75,10 +75,10 @@
             <span class="ps-2 text-lg font-normal">Default Address</span>
           </x-shared.section-header>
         </div>
-        <div class="mt-2 block space-y-4 md:space-y-0 md:flex justify-between ">
+        <div class="mt-2 block space-y-4 md:space-y-0 md:flex justify-between gap-4">
           @forelse ($addresses as $address)
             <div class="flex-1 rounded-md bg-white p-3 shadow-sm dark:bg-slate-700">
-              <h1 class="text-base font-semibold tracking-wide">Shipping</h1>
+              <h1 class="text-base font-semibold tracking-wide capitalize">{{$address->address_type}}</h1>
               <p class="text-sm tracking-wide py-1">{{ $address?->address_line }}</p>
               <p class="text-sm tracking-wide py-1">{{ $address?->address_phone }}</p>
             </div>

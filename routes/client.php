@@ -8,7 +8,9 @@ use App\Http\Controllers\Client\{
   OrderController,
   ProductController,
   ProfileController,
+  WishlistController
 };
+use App\Models\Cart;
 use Illuminate\Support\Facades\Route;
 
 // Public storefront: guests, customers, and admins
@@ -30,12 +32,22 @@ Route::middleware(['client', 'nocache'])->group(function () {
 });
 
 // Customer-only: must be logged in and not an admin
-Route::middleware(['auth', 'client', 'nocache'])
+Route::middleware(['auth', 'client'])
   ->prefix('client')
   ->group(function () {
-    Route::get('cart', [CartController::class, 'index'])->name('cart.index');
-    Route::post('cart/{product}', [CartController::class, 'store'])->name('cart.store');
-
+    Route::controller(CartController::class)
+      ->prefix('cart')
+      ->name('cart.')
+      ->group(function () {
+        Route::get('/', 'index')
+          ->name('index');
+        Route::post('/{product}', 'store')
+          ->name('store');
+        Route::delete('/{item}', 'destroy')
+          ->name('destroy');
+        Route::patch('/{item}', 'update')
+          ->name('update');
+      });
     Route::prefix('profile')
       ->name('profile.')
       ->group(function () {
@@ -56,5 +68,12 @@ Route::middleware(['auth', 'client', 'nocache'])
           Route::delete('address/{address}', 'destroy')
             ->name('address.destroy');
         });
+        Route::controller(WishlistController::class)
+          ->group(function () {
+            Route::get('wishlist', 'index')
+              ->name('wishlist');
+            Route::post('/wishlist/{product}/toggle', [WishlistController::class, 'toggle'])
+              ->name('wishlist.toggle');
+          });
       });
   });

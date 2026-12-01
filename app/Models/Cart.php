@@ -12,12 +12,13 @@ class Cart extends Model
     /** @use HasFactory<\Database\Factories\CartFactory> */
     use HasFactory;
     protected $primaryKey = 'cart_id';
-    protected $fillable = ['user_id'];
+    protected $fillable = ['user_id', 'is_placed'];
+    protected $casts = ['is_place' => 'boolean'];
     public function user(): BelongsTo
     {
         return $this->belongsTo(User::class, 'user_id', 'user_id');
     }
-    public function cartItems()
+    public function cartItem()
     {
         return $this->hasMany(CartItem::class, 'cart_id', 'cart_id');
     }

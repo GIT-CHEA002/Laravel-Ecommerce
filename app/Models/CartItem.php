@@ -11,11 +11,12 @@ class CartItem extends Model
     /** @use HasFactory<\Database\Factories\CartItemFactory> */
     use HasFactory;
     protected $primaryKey = 'cart_item_id';
+    protected $fillable = ['cart_id', 'product_id', 'quantity'];
     public function cart(): BelongsTo
     {
         return $this->belongsTo(Cart::class, 'cart_id', 'cart_id');
     }
-    public function products(): BelongsTo
+    public function product(): BelongsTo
     {
         return $this->belongsTo(Product::class, 'product_id', 'product_id');
     }

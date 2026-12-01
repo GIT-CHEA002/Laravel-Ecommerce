@@ -33,13 +33,4 @@ class ProfileController extends Controller
       ]
     );
   }
-  public function wishlist()
-  {
-    /**
-     * @var User $user
-     */
-    $user = Auth::user();
-    $wishlist = $user->wishlist()->get();
-    return view('client.profile.wishlist', ['wishlist' => $wishlist]);
-  }
 }
