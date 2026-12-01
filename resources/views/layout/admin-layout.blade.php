@@ -9,6 +9,9 @@
     <title>@yield('title')</title>
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
+@guest
+    <x-shared.login-required-modal />
+@endguest
 
 <body>
     <x-shared.toast-message />

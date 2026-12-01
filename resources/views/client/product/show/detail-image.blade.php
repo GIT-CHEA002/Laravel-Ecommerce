@@ -8,6 +8,7 @@
   </div>
   <div class="flex justify-start items-center gap-3 py-3">
     {{-- template work similar to for directive of the blade template engine --}}
+    {{-- click then change the active image --}}
     <template x-for="image in images" :key="image.image_id">
       <div @click="selectedImage = image.image_id" :class="selectedImage === image.image_id
               ? 'border-2 border-indigo-700 dark:border-indigo-500'

@@ -24,21 +24,21 @@
         <div class="flex justify-end items-center gap-4">
             {{-- Period filter with custom date range popup --}}
             <div class="relative" x-data="{
-                                                                         period: '{{ request('period') }}',
-                                                                         saved: '{{ request('period') }}',
-                                                                         open: false,
-                                                                         pick() {
-                                                                            if (this.period === 'custom') {
-                                                                                this.open = true;
-                                                                            } else {
-                                                                              this.$root.closest('form').submit();
-                                                                            }
-                                                                            },
-                                                                             cancel() {
-                                                                            this.period = this.saved;
-                                                                            this.open = false;
-                                                                            }
-                                                                           }">
+                                                                             period: '{{ request('period') }}',
+                                                                             saved: '{{ request('period') }}',
+                                                                             open: false,
+                                                                             pick() {
+                                                                                if (this.period === 'custom') {
+                                                                                    this.open = true;
+                                                                                } else {
+                                                                                  this.$root.closest('form').submit();
+                                                                                }
+                                                                                },
+                                                                                 cancel() {
+                                                                                this.period = this.saved;
+                                                                                this.open = false;
+                                                                                }
+                                                                               }">
 
                 <x-form.select name="period" placeholder="All time" x-model="period" x-on:change="pick()"
                     :selected="request('period')" :options="[

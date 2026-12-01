@@ -78,12 +78,21 @@
         </span>
       </div>
 
-      <x-form.form method="POST" action="{{ route('cart.store', $product) }}">
-        <x-form.button type="submit" class="w-full justify-center rounded-md">
-          <span class="text-sm capitalize">Add</span>
-          <x-heroicon-o-shopping-cart class="w-4 h-4" />
-        </x-form.button>
-      </x-form.form>
+      <div class="flex-1">
+        @auth
+          <x-form.form method="POST" action="{{ route('cart.store', $product) }}">
+            <x-form.button type="submit" class=" rounded-md w-fit">
+              <span class="text-sm capitalize">Add</span>
+              <x-heroicon-o-shopping-cart class="w-4 h-4" />
+            </x-form.button>
+          </x-form.form>
+        @else
+          <x-form.button type="button" x-on:click="$dispatch('login-required')" class=" justify-center rounded-md">
+            <span class="text-sm capitalize">Add</span>
+            <x-heroicon-o-shopping-cart class="w-4 h-4" />
+          </x-form.button>
+        @endauth
+      </div>
     </div>
   </div>
 </div>

@@ -5,8 +5,10 @@
       'image_url' => $image->image_url,
     ]
   );
+  // convert current images of product to new array 
   $selectedImage = $images->first()['image_id'] ?? null;
 @endphp
+{{-- convert images to json data --}}
 <div x-data="{
     images: {{ $images->toJson() }},
     selectedImage: {{ $selectedImage ?? 'null' }}
