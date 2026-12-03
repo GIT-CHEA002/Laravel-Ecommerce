@@ -47,7 +47,6 @@
   <div class="space-y-2">
     <div class="flex justify-between items-center gap-3 py-2">
       <x-button.quantity-selector name="productQuantity" />
-
       <div class="flex-1">
         @auth
           <x-form.form method="POST" action="{{ route('cart.store', $product) }}">
