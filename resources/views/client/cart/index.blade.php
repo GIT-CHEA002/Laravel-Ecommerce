@@ -3,7 +3,7 @@
 @section('favicon', asset('images/favicons/register.png'))
 @section('content')
   @if ($cartItem->isNotEmpty())
-    <div class="max-w-7xl mx-auto px-4 sm:px-8 md:px-12 py-4 md:py-6">
+    <div class="max-w-7xl default-padding">
       <x-shared.section-header>Your shopping cart</x-shared.section-header>
       <x-shared.intro-text>
         You have {{ $cartItem->count() }} {{ Str::plural('item', $cartItem->count()) }} in your cart
@@ -21,7 +21,7 @@
     </div>
   @else
     {{-- empty cart --}}
-    <div class="max-w-7xl mx-auto px-4 sm:px-8 md:px-12 py-16 md:py-24">
+    <div class="max-w-7xl mx-auto default-padding">
       <div
         class="mx-auto max-w-md rounded-xl border bg-white dark:bg-slate-800 dark:border-slate-700 px-6 py-12 text-center shadow-sm">
         {{-- cart icon --}}
