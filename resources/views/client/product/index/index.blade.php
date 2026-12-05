@@ -2,26 +2,21 @@
 
 @section('title', 'Shopping')
 @section('favicon', asset('images/favicons/register.png'))
-
+@php
+    $breadcrumpLink = [
+        ['label' => 'Home', 'url' => route('client.home')],
+        ['label' => 'Shop'],
+    ];
+@endphp
 @section('content')
+    {{-- empty on purpose: controls elsewhere attach to it via form="product-filters" --}}
+    <x-form.form onchange="this.form.submit()" id="product-query" method="GET"
+        action="{{ route('product.index') }}"></x-form.form>
     <div class="max-w-7xl mx-auto px-4 sm:px-8 md:px-12 py-4 md:py-6">
-        {{-- intro sections --}}
-        <ul class="flex items-center flex-wrap gap-1">
-            <li class="flex items-center">
-                <a href="/" class="text-gray-500 hover:text-indigo-600 transition-colors font-medium">
-                    Home
-                </a>
-            </li>
-            <li class="flex items-center">
-                <x-heroicon-o-chevron-right class="w-3 h-3" />
-                <span class="text-gray-900 font-semibold">
-                    Shop
-                </span>
-            </li>
-        </ul>
-        <div class=" block md:flex justify-between  items-center">
-            <div class="flex-1 py-6">
-                <x-shared.section-header class="my-2">Collections</x-shared.section-header>
+        <x-shared.breadcrumb :items="$breadcrumpLink" />
+        <div class="block md:flex justify-between  items-center">
+            <div class="flex-1 py-2">
+                <x-shared.section-header class="my-2">Explore your Collections</x-shared.section-header>
                 <x-shared.intro-text>
                     The entire application is structured to be compatible with Vue.js and the DummyJSON
                     API,
@@ -29,21 +24,23 @@
                     for review.
                 </x-shared.intro-text>
             </div>
-            <div class="flex-1 text-end">
-                <span class="text-indigo-700 dark:text-indigo-500 cursor-pointer  font-bold tracking-wide">Sort By : </span>
-                <select name="sort_option" id="sort_option"
-                    class=" capitalize px-2 bg-indigo-700 rounded-md text-white border-none focus:ring-0 outline-none">
-                    <option value="category" default>
-                        categories
-                    </option>
-                    <option value="price">
-                        price
-                    </option>
-                    <option value="trending">
-                        trending
-                    </option>
-                </select>
-            </div>
+            {{-- search and filter section --}}
+            {{-- <div class="flex flex-col md:flex-row md:items-end gap-4">
+                <div class="flex-1">
+                    <x-form.field form="product-query" name="search" label="Search" placeholder="Search product..." />
+                </div>
+
+                <div class="flex items-end gap-4">
+                    <div class="w-40">
+                        <x-form.select form="product-query" onchange="this.form.submit()" name="sort" label="Sort by"
+                            :options="['category' => 'Category', 'price' => 'Price', 'trending' => 'Trending']" />
+                    </div>
+                    <div class="w-40">
+                        <x-form.select form="product-query" onchange="this.form.submit()" name="order" label="Order"
+                            :options="['asc' => 'Ascending', 'desc' => 'Descending']" />
+                    </div>
+                </div>
+            </div> --}}
         </div>
         <div class="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-4 gap-6 auto-rows-auto">
             {{-- Sidebar filters --}}

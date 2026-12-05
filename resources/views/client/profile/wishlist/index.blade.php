@@ -12,7 +12,7 @@
         </p>
       </div>
       <x-button.primary-button href="{{ route('product.index') }}">
-        <x-heroicon-s-plus class="w-4 h-4 " />
+        <x-heroicon-s-heart class="w-4 h-4 " />
         <span>Find more wish items</span>
       </x-button.primary-button>
     </div>

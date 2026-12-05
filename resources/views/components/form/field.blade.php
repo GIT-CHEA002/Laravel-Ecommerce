@@ -5,14 +5,15 @@
   'type' => 'text',
   'icon' => null,
   'isTextArea' => false,
-  'value' => null
+  'value' => null,
+  'form' => null
 ])
 
 @php
   $isPassword = $type === 'password';
 @endphp
 
-<div {{ $attributes->only('class')->class(['space-y-1']) }} @if ($isPassword) x-data="{ show: false }" @endif>
+<div {{ $attributes->only('class')->class(['space-y-0']) }} @if ($isPassword) x-data="{ show: false }" @endif>
   @if ($label)
     <x-form.label :$label :$name />
   @endif
@@ -40,7 +41,7 @@
     @elseif ($isTextArea)
       <x-form.text-area :$name :$placeholder :$value />
     @else
-      <x-form.input :$name :$placeholder :$type :$value />
+      <x-form.input :$name :$placeholder :$type :$value :form="$form" />
     @endif
   </div>
 

@@ -2,28 +2,16 @@
 
 @section('title', 'Show')
 @section('favicon', asset('images/favicons/register.png'))
-
+@php
+    $breadcrumpLink = [
+        ['label' => 'Home', 'url' => route('client.home')],
+        ['label' => 'Shop', 'url' => route('product.index')],
+        ['label' => $product->name],
+    ];
+@endphp
 @section('content')
     <div class="max-w-7xl mx-auto default-padding">
-        <ul class="flex items-center flex-wrap gap-1">
-            <li class="flex items-center">
-                <a href="/" class=" hover:text-indigo-600 transition-colors font-medium">
-                    Home
-                </a>
-            </li>
-            <li class="flex items-center">
-                <x-heroicon-o-chevron-right class="w-3 h-3" />
-                <a href="/client/product" class=" hover:text-indigo-600 transition-colors font-medium">
-                    Product
-                </a>
-            </li>
-            <li class="flex items-center">
-                <x-heroicon-o-chevron-right class="w-3 h-3" />
-                <span class=" font-semibold">
-                    {{ $product->name }}
-                </span>
-            </li>
-        </ul>
+        <x-shared.breadcrumb :items="$breadcrumpLink" />
         @include('client.product.show.detail', ['product' => $product])
         @include('client.product.show.related-product', ['relatedProduct' => $relatedProduct])
     </div>

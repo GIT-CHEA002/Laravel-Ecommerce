@@ -17,12 +17,33 @@ class ProductController extends Controller
         $categories = Category::whereHas('products')->orderBy('name')->get();
 
         $products = Product::with('category')
-            ->when($request->filled('category'), fn($query) =>
-            $query->whereIn('categories_id', $request->category))
-            ->when($request->filled('max_price'), fn($query) =>
-            $query->where('price', '<=', $request->max_price))
-            ->when($request->filled('rating'), fn($query) =>
-            $query->where('rating', '>=', $request->rating))
+            ->when($request->filled('category'), function ($query) use ($request) {
+                $query->whereIn('categories_id', $request->category);
+            })
+            ->when($request->filled('price'), function ($query) use ($request) {
+                $query->where('price', '<=', $request->max_price);
+            })
+            ->when($request->filled('rating'), function ($query) use ($request) {
+                $query->where('rating', '>=', $request->rating);
+            })
+            ->when($request->filled('search'), function ($query) use ($request) {
+                $search = $request->search;
+                $query->where(function ($q) use ($search) {
+                    $q->whereLike('name', "%{$search}%")
+                        ->orWhereHas('category', function ($q) use ($search) {
+                            $q->whereLike('name', "%{$search}%");
+                        });
+                });
+            })
+            ->when($request->filled('sort'), function ($query) use ($request) {
+                $order = $request->input('order') === 'asc' ? 'asc' : 'desc';
+                $column = match ($request->sort) {
+                    'category' => 'categories_id',
+                    'price' => 'price',
+                    default => 'created_at'
+                };
+                $query->orderBy($column, $order);
+            })
             ->simplePaginate(9)
             ->withQueryString();
         return view('client.product.index.index', [
