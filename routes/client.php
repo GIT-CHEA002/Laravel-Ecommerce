@@ -76,4 +76,6 @@ Route::middleware(['auth', 'client'])
               ->name('wishlist.toggle');
           });
       });
+    Route::get('checkout', [CartController::class])
+      ->name('checkout');
   });

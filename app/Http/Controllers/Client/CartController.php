@@ -26,10 +26,9 @@ class CartController extends Controller
         /** @var User $user */
         $user = Auth::user();
 
-        $cart = $user->carts()
-            // ->where('is_placed', false)
-            ->with('cartItem.product.productImages')
-            ->first();
+        $cart = $user->cart()
+            ->where('is_placed', false)
+            ->with('cartItem.product.productImages')->first();
 
         return view('client.cart.index', [
             'carts'     => $cart,

@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Client;
 use App\Http\Controllers\Controller;
 use App\Models\Order;
 use App\Models\User;
+use App\services\OrderService;
 use Illuminate\Foundation\Auth\Access\AuthorizesRequests;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
@@ -13,6 +14,17 @@ class OrderController extends Controller
 {
     //
     use AuthorizesRequests;
+    public function __construct(private OrderService $order)
+    {
+        throw new \Exception('Not implemented');
+    }
+
+    // create the order
+    public function store() {
+        
+    }
+
+
     public function index()
     {
         /**
