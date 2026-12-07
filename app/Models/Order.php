@@ -13,8 +13,48 @@ class Order extends Model
     /** @use HasFactory<\Database\Factories\OrderFactory> */
     use HasFactory;
     protected $primaryKey = 'order_id';
-    protected $fillable = ['order_number'];
+
+    protected $fillable = [
+        'user_id',
+        'order_number',
+        'subtotal',
+        'discount_amount',
+        'shipping_fee',
+        'tax_amount',
+        'total_amount',
+        'currency',
+        'status',
+        'payment_methods',
+        'payment_status',
+        'payment_reference',
+        'shipping_name',
+        'shipping_phone',
+        'shipping_address',
+        'shipping_note',
+        'paid_at',
+        'shipping_at',
+        'delivered_at',
+        'cancelled_at',
+    ];
+
+    // use property when laravel old version : version
+
+    protected function casts(): array
+    {
+        return [
+            'subtotal' => 'decimal:2',
+            'discount_amount' => 'decimal:2',
+            'shipping_fee' => 'decimal:2',
+            'tax_amount' => 'decimal:2',
+            'total_amount' => 'decimal:2',
+            'paid_at' => 'datetime',
+            'shipping_at' => 'datetime',
+            'delivered_at' => 'datetime',
+            'cancelled_at' => 'datetime',
+        ];
+    }
     #[Override]
+
     protected static function booted(): void
     {
         parent::booted();

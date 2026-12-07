@@ -28,11 +28,11 @@ class CartController extends Controller
 
         $cart = $user->cart()
             ->where('is_placed', false)
-            ->with('cartItem.product.productImages')->first();
+            ->with('cartItems.product.productImages')->first();
 
         return view('client.cart.index', [
             'carts'     => $cart,
-            'cartItem' => $cart?->cartItem ?? collect(),
+            'cartItem' => $cart?->cartItems ?? collect(),
         ]);
     }
 
