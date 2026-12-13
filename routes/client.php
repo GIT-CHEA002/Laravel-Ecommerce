@@ -4,13 +4,16 @@ use App\Http\Controllers\Client\{
   AddressController,
   CartController,
   CategoryController,
+  CheckoutController,
   HomeController,
   OrderController,
+  PaymentController,
   ProductController,
   ProfileController,
   WishlistController
 };
 use App\Models\Cart;
+use App\Models\Order;
 use Illuminate\Support\Facades\Route;
 
 // Public storefront: guests, customers, and admins
@@ -76,6 +79,36 @@ Route::middleware(['auth', 'client'])
               ->name('wishlist.toggle');
           });
       });
-    Route::get('checkout', [CartController::class])
-      ->name('checkout');
+    // Route::get('checkout', [CartController::class])
+    //   ->name('checkout');
+    Route::controller(CheckoutController::class)
+      ->prefix('checkout')
+      ->name('checkout.')
+      ->group(function () {
+        Route::get('/', 'show')
+          ->name('show');
+        Route::post('/', 'store');
+      });
+    Route::controller(OrderController::class)
+      ->prefix('order')
+      ->name('order.')
+      ->group(function () {
+        Route::get('/', 'index')
+          ->name('index');
+        Route::get('/{order}', 'show')
+          ->name('show');
+        Route::get('/{order}/success', 'success')
+          ->name('success');
+      });
+    Route::controller(PaymentController::class)
+      ->prefix('payment')
+      ->name('payment.')
+      ->group(function () {
+        Route::get('/{order}', 'show')
+          ->name('show');
+        Route::post('/fake/{payment}', 'fakeCallback')
+          ->name('fake');
+        Route::get('/{payment}/status', 'status')
+          ->name('status');
+      });
   });

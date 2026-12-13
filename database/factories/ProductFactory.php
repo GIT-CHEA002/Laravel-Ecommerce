@@ -22,7 +22,7 @@ class ProductFactory extends Factory
             'name' => fake()->name(),
             'slug' => fake()->word(),
             'description' => fake()->sentence(70),
-            'price' => fake()->numberBetween(1000, 10000),
+            'price' => fake()->numberBetween(0.05, 1),
             'stock_quantity' => fake()->numberBetween(0, 100),
         ];
     }

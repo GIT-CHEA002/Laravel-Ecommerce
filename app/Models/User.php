@@ -23,6 +23,10 @@ class User extends Authenticatable
      * @var list<string>
      */
 
+
+    public const ADMIN = 1;
+    public const CLIENT = 2;
+    public const SUPERADMIN = 0;
     protected $fillable = [
         'first_name',
         'last_name',
@@ -106,11 +110,11 @@ class User extends Authenticatable
     // self additional methods : check if the current user is admin or not 
     public function isAdmin(): bool
     {
-        return $this->role_id === 1;
+        return $this->role_id === self::ADMIN;
     }
     public function isClient(): bool
     {
-        return $this->role_id === 2;
+        return $this->role_id === self::CLIENT;
     }
     public function isSuperAdmin(): bool
     {

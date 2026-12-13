@@ -57,5 +57,12 @@ return [
         'redirect' => env('GITHUB_REDIRECT_UIR'),
         'login' => true,
         'label' => 'Github'
-    ]
+    ],
+    'stripe' => [
+        'key' => env('STRIPE_KEY'),
+        'secret' => env('STRIPE_SCECRET'),
+        'webhook_secret' => env('STRIPE_WEBHOOK_SECRET')
+    ],
+    // payment 
+    'payment' => ['driver' => env('PAYMENT_DRIVER', 'fake')],
 ];

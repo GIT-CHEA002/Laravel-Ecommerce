@@ -95,7 +95,6 @@ class OrderService
       if ($order->status !== 'pending') {
         throw new \DomainException('Only pending orders can be cancelled.');
       }
-
       foreach ($order->orderProduct as $line) {
         Product::where('product_id', $line->product_id)
           ->increment('stock_quantity', $line->quantity);

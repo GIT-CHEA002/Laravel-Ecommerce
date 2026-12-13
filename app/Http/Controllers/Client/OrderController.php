@@ -14,15 +14,10 @@ class OrderController extends Controller
 {
     //
     use AuthorizesRequests;
-    public function __construct(private OrderService $order)
-    {
-        throw new \Exception('Not implemented');
-    }
+    public function __construct(private OrderService $order) {}
 
     // create the order
-    public function store() {
-        
-    }
+    public function store() {}
 
 
     public function index()

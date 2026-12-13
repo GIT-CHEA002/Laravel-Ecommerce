@@ -45,11 +45,15 @@ class Product extends Model
     {
         return $this->hasMany(ProductImage::class, 'product_id', 'product_id');
     }
-    public function isPrimaryImage(): string
+    public function primaryImageUrl(): string
     {
-        return $this->productImages->firstWhere('is_primary', 1)->image_url ??
-            $this->productImages->first()->image_path ??
-            'https://picsum.photos/id/10/400/300';
+        $primary = $this->productImages->firstWhere('is_primary', true);
+
+        if (! $primary && $primary = $this->productImages->first()) {
+            $primary->update(['is_primary' => true]);
+        }
+
+        return $primary?->image_url ?? 'https://picsum.photos/id/10/400/300';
     }
     public function cartItem()
     {

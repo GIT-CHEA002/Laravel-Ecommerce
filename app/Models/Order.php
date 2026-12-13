@@ -74,6 +74,10 @@ class Order extends Model
     {
         return $this->hasMany(OrderProduct::class, 'order_id', 'order_id');
     }
+    public function payments(): HasMany
+    {
+        return $this->hasMany(Payment::class, 'order_id', 'order_id');
+    }
     public function calculateSubTotal(): float
     {
         $subtotal = $this->orderProduct()->sum('line_total');
@@ -114,4 +118,5 @@ class Order extends Model
             now()->subMonthsNoOverflow(2)->endOfMonth(),
         ])->sum('total_amount'), 2);
     }
+    
 }

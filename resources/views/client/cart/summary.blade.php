@@ -26,5 +26,6 @@
     <span class="tracking-wide">Total</span>
     <span class="font-bold text-indigo-700 dark:text-indigo-500 text-lg">${{ number_format($total, 2) }}</span>
   </div>
-  <x-button.primary-button href="#" class="w-full justify-center">Proceed to checkout</x-button.primary-button>
+  <x-button.primary-button href="{{ route('checkout.show') }}" class="w-full justify-center">Proceed to
+    checkout</x-button.primary-button>
 </div>
