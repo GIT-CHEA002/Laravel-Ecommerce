@@ -45,7 +45,7 @@
       <span
         class="font-semibold capitalize text-indigo-700 dark:text-indigo-500 text-lg">${{ number_format($subtotal, 2) }}</span>
     </div>
-    <x-button.primary-button class="w-full" href="#">Place Order</x-button.primary-button>
+    <x-form.button class="w-full rounded-md">Place Order</x-form.button>
   </div>
   <h1 class="text-center mt-3 text-xs tracking-wide  font-semibold">256-bit SSL Encrypted </h1>
 </div>

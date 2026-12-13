@@ -24,12 +24,21 @@ class CheckoutRequest extends FormRequest
     public function rules(): array
     {
         return [
-            //
-            'shipping_name'    => ['required', 'string', 'max:255'],
-            'shipping_phone'   => ['required', 'string', 'max:255'],
-            'shipping_address' => ['required', 'string'],
-            'shipping_note'    => ['nullable', 'string'],
-            'payment_methods'  => ['required', Rule::in(['ABA', 'ACLEDA', 'BAKONG', 'CREDIT CARD'])],
+            'fullname'        => ['required', 'string', 'max:255'],
+            'phone'           => ['required', 'string', 'max:20'],
+            'email'           => ['required', 'email', 'max:255'],
+            'address_line'    => ['required', 'string', 'max:255'],
+            'city'            => ['required', 'string', 'max:100'],
+            'state'           => ['required', 'string', 'max:100'],
+            'postal_code'     => ['required', 'string', 'max:20'],
+
+            'delivery_method' => ['required', Rule::in(['standard', 'express'])],
+            'payment_method'  => ['required', Rule::in(['card', 'khqr'])],
+
+            'card_number'     => ['required_if:payment_method,card', 'nullable', 'string'],
+            'expires_date'    => ['required_if:payment_method,card', 'nullable', 'string'],
+            'cvv'             => ['required_if:payment_method,card', 'nullable', 'string'],
+            'name_card'       => ['required_if:payment_method,card', 'nullable', 'string', 'max:255'],
         ];
     }
 }

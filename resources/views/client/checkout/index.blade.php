@@ -40,18 +40,19 @@
         <div class="">
             <h1 class="capitalize">complete your order detail belows </h1>
         </div>
-        <div class="grid grid-cols-3 gap-6 pt-6">
-            <div class=" col-span-2 space-y-6 ">
-                {{-- address --}}
-                @include('client.checkout.delivery-address')
-                @include('client.checkout.delivery-method')
-                @include('client.checkout.payment-method')
+        <x-form.form action="{{route('checkout.store')}}" method="POST">
+            <div class="grid grid-cols-3 gap-6 pt-6">
+                <div class=" col-span-2 space-y-6 ">
+                    {{-- address --}}
+                    @include('client.checkout.delivery-address')
+                    @include('client.checkout.delivery-method')
+                    @include('client.checkout.payment-method')
+                </div>
+                <div class=" col-span-1 space-y-6">
+                    @include('client.checkout.order-summary')
+                </div>
             </div>
-            <div class=" col-span-1 space-y-6">
-                @include('client.checkout.order-summary')
-            </div>
-        </div>
-
+        </x-form.form>
 
     </div>
 @endsection

@@ -4,9 +4,6 @@ namespace App\Http\Controllers\Client;
 
 use App\Http\Controllers\Controller;
 use App\Http\Requests\CheckoutRequest;
-use App\Models\Cart;
-use App\Models\CartItem;
-use App\Models\Product;
 use App\Models\User;
 use App\Services\OrderService;
 use App\Services\Payments\PaymentGateway;
@@ -44,17 +41,18 @@ class CheckoutController extends Controller
       'subtotal' => $subtotal
     ]);
   }
-  public function store(CheckoutRequest $request)
+  public function store(CheckoutRequest $checkoutRequest)
   {
     // get the purchase user 
-    $user = Auth::user();
-    try {
-      $order = $this->order->place($user, $request->validated());
-      $this->paymentGateway->initiate($order);
-    } catch (Exception $e) {
-      report($e);
-      return back()->withInput()->withErrors(['carts' => $e->getMessage()]);
-    }
+    dd($checkoutRequest);
+    // $user = Auth::user();
+    // try {
+    //   $order = $this->order->place($user, $request->validated());
+    //   $this->paymentGateway->initiate($order);
+    // } catch (Exception $e) {
+    //   report($e);
+    //   return back()->withInput()->withErrors(['carts' => $e->getMessage()]);
+    // }
     // return redirect()->route('payment.show',$order)
     return "Order create success";
   }

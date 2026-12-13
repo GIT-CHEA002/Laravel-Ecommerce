@@ -87,7 +87,8 @@ Route::middleware(['auth', 'client'])
       ->group(function () {
         Route::get('/', 'show')
           ->name('show');
-        Route::post('/', 'store');
+        Route::post('/', 'store')
+          ->name('store');
       });
     Route::controller(OrderController::class)
       ->prefix('order')

@@ -33,5 +33,5 @@
       </div>
     </template>
   </div>
-  <input type="hidden" name="delivery" :value="selectedDelivery">
+  <input type="hidden" name="delivery_method" :value="deliveryMethod">
 </div>
