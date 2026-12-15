@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Auth;
 use App\Enums\Role;
 use Illuminate\Http\Request;
 use App\Http\Controllers\Controller;
+use App\Http\Requests\auth\RegisterRequest;
 use App\Models\User;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
@@ -17,27 +18,22 @@ class RegisteredUserController extends Controller
     {
         return view('auth.register');
     }
-    public function store(Request $request)
+    public function store(RegisterRequest $registerRequest)
     {
-        $attributes = $request->validate([
-            'firstname' => ['required', 'min:3', 'max:254'],
-            'lastname' => ['required', 'min:3', 'max:254'],
-            'email' => ['required', 'email', 'unique:users,email', Email::default()],
-            'password' => ['required', 'string', 'min:8', 'max:254', 'confirmed', Password::default()],
-        ]);
+        $validated = $registerRequest->validated();
         // log the user in with DB transactions
-        $user = DB::transaction(function () use ($attributes) {
+        $user = DB::transaction(function () use ($validated) {
             $user = User::create([
-                'first_name' => $attributes['firstname'],
-                'last_name' => $attributes['lastname'],
-                'email' => $attributes['email'],
-                'password' => $attributes['password'],
+                'first_name' => $validated['firstname'],
+                'last_name' => $validated['lastname'],
+                'email' => $validated['email'],
+                'password' => $validated['password'],
                 'role_id' => 2
             ]);
             return $user;
         });
         Auth::login($user);
-        $landing = $request->user()->isAdmin() ? route('admin.dashboard') : route('client.home');
+        $landing = $registerRequest->user()->isAdmin() ? route('admin.dashboard') : route('client.home');
         return redirect()->intended($landing);
     }
 }

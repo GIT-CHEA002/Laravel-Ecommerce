@@ -21,18 +21,15 @@ class CheckoutController extends Controller
      */
     $user = Auth::user();
     $cart = $user->cart()
-      ->where('is_placed', false)
       ->with('cartItems.product.productImages')
       ->first();
     if (! $cart || $cart->cartItems->isEmpty()) {
-      return redirect()->route('cart.index')
-        ->withErrors(['cart' => 'Your cart is empty.']);
+      return redirect()
+        ->route('cart.index');
     }
     $subtotal = $cart->cartItems->sum(function ($item) {
       $item->product->price * $item->quantity;
     });
-    // dd($user->addresses()->first());
-    // dd($cart->cartItems);
     return view('client.checkout.index', [
       'user' => $user,
       'address' => $user->addresses()?->first(),
@@ -43,17 +40,17 @@ class CheckoutController extends Controller
   }
   public function store(CheckoutRequest $checkoutRequest)
   {
-    // get the purchase user 
-    dd($checkoutRequest);
-    // $user = Auth::user();
-    // try {
-    //   $order = $this->order->place($user, $request->validated());
-    //   $this->paymentGateway->initiate($order);
-    // } catch (Exception $e) {
-    //   report($e);
-    //   return back()->withInput()->withErrors(['carts' => $e->getMessage()]);
-    // }
-    // return redirect()->route('payment.show',$order)
-    return "Order create success";
+    $user = Auth::user();
+    try {
+      $order = $this->order->place($user, $checkoutRequest->validated());
+      $this->paymentGateway->initiate($order);
+    } catch (Exception $e) {
+      report($e);
+      return back()->withInput()->withErrors(['carts' => $e->getMessage()]);
+    }
+
+    return redirect()
+      ->route('payment.show', $order)   // or any page that doesn't read the cart
+      ->with('success', 'Your order has been placed successfully.');
   }
 }

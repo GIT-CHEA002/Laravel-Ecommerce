@@ -12,10 +12,14 @@ class OrderService
 {
   public function place(User $user, array $data): Order
   {
-    return DB::transaction(function () use ($user, $data) {
+    $shipping = $data['shipping'];
+    $shippingFee = match ($data['delivery_method']) {
+      'express' => 14.99,
+      default => 0
+    };
+    return DB::transaction(function () use ($shipping, $shippingFee, $user, $data) {
       // 1. find the active cart
       $cart = $user->cart()
-        ->where('is_placed', false)
         ->with('cartItems')
         ->lockForUpdate()
         ->first();
@@ -51,13 +55,18 @@ class OrderService
         'currency'         => 'USD',
         'subtotal'         => 0,
         'discount_amount'  => 0,
-        'shipping_fee'     => 0,
+        'shipping_fee'     => $shippingFee,
         'tax_amount'       => 0,
         'total_amount'     => 0,
-        'payment_methods'  => $data['payment_methods'],
-        'shipping_name'    => $data['shipping_name'],
-        'shipping_phone'   => $data['shipping_phone'],
-        'shipping_address' => $data['shipping_address'],
+        'payment_method'  => $data['payment_method'],
+        'shipping_name'    => $shipping['fullname'],
+        'shipping_phone'   => $shipping['phone'],
+        'shipping_address' => implode(', ', array_filter([
+          $shipping['address_line'],
+          $shipping['city'],
+          $shipping['state'],
+          $shipping['postal_code'],
+        ])),
         'shipping_note'    => $data['shipping_note'] ?? null,
       ]);
 
@@ -84,7 +93,7 @@ class OrderService
       /**
        * @var Cart $cart
        */
-      $cart->update(['is_placed' => true]);
+      $cart->cartItems()->delete();
 
       return $order;
     });

@@ -20,7 +20,7 @@
       <span class="text-slate-500 line-through text-sm">${{ number_format($product->price + 50, 2) }}</span>
       <x-form.form method="POST" action="{{ route('cart.update', $item) }}">
         @method('PATCH')
-        <x-button.quantity-selector name="productQuantity" :initial="$productQuantity" :min="1"
+        <x-button.quantity-selector name="productQuantity" :initial="$productQuantity" :min="0"
           :max="$product->stock_quantity" />
       </x-form.form>
     </div>

@@ -8,25 +8,27 @@
   </div>
   <div class="py-2 space-y-4">
     <div class="flex items-start justify-between gap-3">
-      <x-form.field class="flex-1" name="fullname" label="Full Name" placeholder="Enter your full name"
+      <x-form.field class="flex-1" name="shipping[fullname]" label="Full Name" placeholder="Enter your full name"
         :value="trim($user->first_name . ' ' . $user->last_name)" />
 
-      <x-form.field class="flex-1" name="phone" label="Phone Number" placeholder="e.g. 012 345 678"
+      <x-form.field class="flex-1" name="shipping[phone]" label="Phone Number" placeholder="e.g. 012 345 678"
         :value="$address?->address_phone" />
     </div>
 
-    <x-form.field class="flex-1" name="email" label="Email Address" placeholder="you@example.com"
+    <x-form.field class="flex-1" name="shipping[email]" label="Email Address" placeholder="you@example.com"
       :value="$user->email" />
 
-    <x-form.field class="flex-1" name="address_line" label="Street Address"
+    <x-form.field class="flex-1" name="shipping[address_line]" label="Street Address"
       placeholder="House no., street, sangkat/commune" :value="$address?->address_line" />
 
     <div class="flex items-start justify-between gap-3">
-      <x-form.field class="flex-1" name="city" label="City" placeholder="e.g. Phnom Penh" :value="$address?->city" />
+      <x-form.field class="flex-1" name="shipping[city]" label="City" placeholder="e.g. Phnom Penh"
+        :value="$address?->city" />
 
-      <x-form.field class="flex-1" name="state" label="State" placeholder="e.g. Cambodia" :value="$address?->state ?? 'Cambodia'" />
+      <x-form.field class="flex-1" name="shipping[state]" label="State" placeholder="e.g. Cambodia"
+        :value="$address?->state ?? 'Cambodia'" />
 
-      <x-form.field class="flex-1" name="postal_code" label="Postal Code" placeholder="e.g. 12000"
+      <x-form.field class="flex-1" name="shipping[postal_code]" label="Postal Code" placeholder="e.g. 12000"
         :value="$address?->postal_code" />
     </div>
   </div>

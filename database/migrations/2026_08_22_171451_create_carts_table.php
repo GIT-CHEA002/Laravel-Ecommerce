@@ -16,7 +16,6 @@ return new class extends Migration
             $table->foreignId('user_id')
                 ->constrained('users', 'user_id')
                 ->cascadeOnDelete();
-            $table->boolean('is_placed')->default(false);
             $table->timestamps();
         });
     }

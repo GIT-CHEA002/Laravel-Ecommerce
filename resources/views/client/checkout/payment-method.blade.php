@@ -1,10 +1,11 @@
 <div x-data="{
     payments : @js($payments),
-    paymentMethod : $persist(@js($payments[0]['id']))
-}" class="bg-white dark:bg-slate-800 rounded-md shadow-md p-6 h-fit">
+    paymentMethod : $persist(@js($payments[0]['id'])).as('checkout_payment')
+}" x-init="if (!payments.some(p => p.id === paymentMethod)) paymentMethod = payments[0].id"
+  class="bg-white dark:bg-slate-800 rounded-md shadow-md p-6 h-fit">
   <div class="py-3 flex justify-between items-start">
     <x-shared.section-header class="flex items-center">
-      <x-heroicon-s-cube class="w-6 h-6 text-indigo-700 dark:text-indigo-500" />
+      <x-heroicon-s-credit-card class="w-6 h-6 text-indigo-700 dark:text-indigo-500" />
       <span>Payment methods</span>
     </x-shared.section-header>
   </div>
@@ -29,19 +30,19 @@
     </template>
   </div>
 
-  {{-- CARD: single root element inside the template --}}
+  {{-- CARD --}}
   <template x-if="paymentMethod === 'card'">
     <div class="pt-3 space-y-5">
-      <x-form.field name="card_number" label="Card Number" value="2345678902345678" />
+      <x-form.field name="card[number]" label="Card Number" placeholder="1234 5678 9012 3456" />
       <div class="flex justify-between items-start gap-3">
-        <x-form.field class="flex-1" name="expires_date" label="Expiration Date" value="08/27" />
-        <x-form.field class="flex-1" name="cvv" label="CVV" value="***" />
+        <x-form.field class="flex-1" name="card[expires]" label="Expiration Date" placeholder="MM/YY" />
+        <x-form.field class="flex-1" name="card[cvv]" label="CVV" placeholder="123" />
       </div>
-      <x-form.field name="name_card" label="Name on Card" value="Chhun Sokchea" />
+      <x-form.field name="card[name]" label="Name on Card" placeholder="Name as shown on card" />
     </div>
   </template>
 
-  {{-- KHQR: also a single root --}}
+  {{-- KHQR --}}
   <template x-if="paymentMethod === 'khqr'">
     <div class="pt-3 tracking-wide">
       <div
@@ -61,7 +62,7 @@
           ${{ number_format($total ?? 0, 2) }}
         </span>
         <span class="text-slate-600 dark:text-slate-300 text-sm leading-relaxed pt-1">
-          We support ABA, ACLEDA, Wing, Canadia, Sathapana & all Bakong member banks
+          We support ABA, ACLEDA, Wing, Canadia, Sathapana &amp; all Bakong member banks
         </span>
       </div>
     </div>

@@ -5,7 +5,7 @@
   if (session('error'))
     $toasts[] = ['type' => 'error', 'message' => session('error')];
   if ($errors->any())
-    $toasts[] = ['type' => 'error', 'message' => 'Please fix the errors in the form.'];
+    $toasts[] = ['type' => 'error', 'message' => $errors->first()];
 @endphp
 @if (count($toasts))
   <div class="fixed top-4 right-4 z-[100] space-y-2">

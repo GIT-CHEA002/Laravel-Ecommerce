@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Auth;
 
 use App\Http\Controllers\Controller;
+use App\Http\Requests\Auth\ResetPasswordRequest;
 use Illuminate\Auth\Events\PasswordReset;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -20,15 +21,10 @@ class ResetPasswordController extends Controller
       'email' => $request->query('email')
     ]);
   }
-  public function store(Request $request)
+  public function store(ResetPasswordRequest $resetPasswordRequest)
   {
-    $validated = $request->validate([
-      'token' => ['required', 'string'],
-      'email' => ['required', 'email'],
-      'password' => ['required', 'confirmed', Password::defaults()]
-    ]);
     $status = FacadesPassword::reset(
-      $request->only('email', 'password', 'password_confirmation', 'token'),
+      $resetPasswordRequest->only('email', 'password', 'password_confirmation', 'token'),
       function ($user, $password) {
         $user->forceFill([
           'password' => Hash::make($password),
